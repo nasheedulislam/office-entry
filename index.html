@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="office-ui-version" content="3">
+<html lang="bn"><head><meta charset="utf-8"><meta name="office-ui-version" content="5">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Office Entry — অফিসে ঢোকা-বের হওয়ার হিসাব</title>
 <meta name="description" content="Slide করে অফিসে ঢোকা, slide করে বের হওয়া। হিসাব নিজের Google account-এ নিজে নিজে জমে, offline-এও চলে।">
@@ -189,6 +189,63 @@ h2{margin-top:6px;font-size:21px}
 .center{gap:14px;padding-bottom:40px}
 @media(max-height:700px){.clock{font-size:58px}.date{margin-top:18px}.mini .c{min-height:84px}}
 .srow .a{font-size:14.5px}input[type=time]{padding:8px 6px;font-size:13px}
+
+/* UI 5 — mockup-v4 design, আগের toolbar, Sohoj branding, themes */
+:root{--pad:20px;--gap:16px}
+html[data-theme="light"]{--bg:#faf6ef;--card:#ffffff;--card2:#f3ede2;--line:#e7dfd2;--text:#1c1a17;--muted:#6f6a61;--dim:#9a9488;--orange-bg:#fdeadd;--green:#178a52;--green-tx:#14713f;--green-bg:#e2f3e8;--red:#d92d20}
+html[data-theme="green"]{--bg:#07231a;--card:#0d3325;--card2:#123f2d;--line:#1a4a36;--text:#eef7f1;--muted:#9fc4ae;--dim:#6f9781;--orange-bg:#3a2413;--green:#3ecf7a;--green-tx:#a7e8c0;--green-bg:#123f2d}
+html[data-theme="blue"]{--bg:#081630;--card:#0e2145;--card2:#142a57;--line:#1d3a6e;--text:#edf3ff;--muted:#9db4d9;--dim:#6d86ad;--orange-bg:#3a2413;--green:#3ecf7a;--green-tx:#a7e8c0;--green-bg:#0d3325}
+body{background:var(--bg)}
+.phone{transition:background .35s ease}
+.chip{background:var(--card);border:1px solid var(--line)}
+.themeBtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .16s,color .3s}
+.themeBtn:active{transform:scale(.92);color:var(--orange)}
+/* hero: date + clock + status, no card */
+.date{margin-top:64px;font-size:14px}
+.clock{font-size:72px;font-weight:600;letter-spacing:-2px;line-height:1.18;margin-top:6px}
+.clock small{font-size:19px;color:var(--muted);font-weight:500;letter-spacing:0}
+.stat{margin-top:22px;padding:0;background:none;border:none;flex-direction:column;align-items:center;text-align:center;gap:5px}
+.stat .ic{display:none}
+.stat .a{font-size:17px;font-weight:600}
+.stat .b{font-size:14px;margin-top:0}
+.sliderWrap{margin-top:56px}
+.slider{background:var(--card);border:1px solid var(--line)}
+.slider.in .fill,.slider.out .fill{background:rgba(242,118,46,.16)}
+.slider.out .fill{background:rgba(242,118,46,.16)}
+.slider .label{color:var(--text);font-weight:600;font-size:16px}
+.slider.in .label,.slider.out .label{color:var(--text)}
+.slider.out .thumb{background:var(--orange)}
+.slider.out .hint{color:var(--orange)}
+.slideHint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.undo{margin-top:6px}
+/* one summary strip */
+.strip{margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 0 16px}
+.stripT{font-size:13px;font-weight:600;color:var(--muted);text-align:center;margin-bottom:14px}
+.mini{margin-top:0;gap:0}
+.mini .c{background:none;border:none;border-radius:0;min-height:0;padding:0 6px}
+.mini .c+.c{border-left:1px solid var(--line)}
+.mini .n{font-size:26px;font-weight:700}
+.mini .l{font-size:12px;margin-top:3px}
+/* theme-aware hardcoded surfaces */
+.stat .ic,.srow .ic{background:var(--card2)}
+input[type=time]{background:var(--card2);color-scheme:dark}
+html[data-theme="light"] input[type=time]{color-scheme:light}
+.tog{background:var(--card2);border:1px solid var(--line)}
+.tog.on{background:var(--orange)}
+.signout{background:var(--card)}
+.nav{background:color-mix(in srgb,var(--card) 72%,transparent);border:1px solid var(--line)}
+#toast{background:var(--card2);border:1px solid var(--line)}
+.seg{background:var(--bg)}
+.expBtn.pdf{background:var(--card2)}
+.row .io{color:var(--text);opacity:.85}
+.list,.set,.exportCard,.cards .c{background:var(--card);border:1px solid var(--line)}
+.gbtn{background:var(--text);color:var(--bg)}
+.themes{display:flex;gap:10px;padding:4px 0 16px}
+.themes button{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);padding:12px 0 10px;border:1px solid var(--line);border-radius:16px;transition:border-color .25s,color .25s,transform .16s}
+.themes button:active{transform:scale(.96)}
+.themes button i{width:30px;height:30px;border-radius:50%;display:block}
+.themes button.sel{border-color:var(--orange);color:var(--orange)}
+@media(max-height:700px){.date{margin-top:28px}.clock{font-size:60px}.sliderWrap{margin-top:28px}.strip{padding:14px 0 12px}}
 </style></head><body>
 <div class="phone">
 <div class="stage">
@@ -206,6 +263,7 @@ h2{margin-top:6px;font-size:21px}
 <!-- Home -->
 <section class="screen off-r" id="scr-home">
 <div class="head"><div class="logo sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1" fill="#fff"/></svg></div><div class="t">Office Entry</div>
+<button class="themeBtn" id="themeBtn" type="button" aria-label="Theme বদলাও"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
 <div class="chip" id="syncChip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 8.6 4.5 4.5 0 0 0 7 18Z"/><path d="m9.5 14.5 2 2 3.5-4"/></svg><span id="syncText">cloud-এ জমেছে</span></div></div>
 <div class="date" id="dateLine"></div>
 <div class="clock" id="clock">--:--</div>
@@ -218,14 +276,15 @@ h2{margin-top:6px;font-size:21px}
 <div class="hint" id="sliderHint"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5 7 7-7 7M13 5l7 7-7 7"/></svg></div>
 <div class="thumb" id="thumb"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/><path d="M3 12h11M10.5 8 14.5 12l-4 4"/></svg></div>
 </div>
+<div class="slideHint" id="slideHint">ডান দিকে slide করে ঢোকো</div>
 <button class="undo" id="btnUndo" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>শেষ entry বাতিল</button>
 </div>
 
-<div class="mini">
-<div class="c"><div class="n" id="miniDays">০ দিন</div><div class="l">এই মাসে</div></div>
-<div class="c"><div class="n" id="miniLateDays">০ দিন</div><div class="l">লেট</div></div>
-<div class="c"><div class="n" id="miniLateMin">০ মি.</div><div class="l">মোট লেট</div></div>
-</div>
+<div class="strip"><div class="stripT">এই মাসের হিসাব</div><div class="mini">
+<div class="c"><div class="n" id="miniDays">০</div><div class="l">দিন</div></div>
+<div class="c"><div class="n" id="miniLateDays">০</div><div class="l">লেট দিন</div></div>
+<div class="c"><div class="n" id="miniLateMin">০</div><div class="l">লেট মিনিট</div></div>
+</div></div>
 </section>
 
 <!-- History -->
@@ -267,7 +326,14 @@ h2{margin-top:6px;font-size:21px}
 <div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div class="tx"><div class="a">মোট entry</div><div class="b">সব মিলিয়ে জমা দিন</div></div><div class="ok" id="infoCount">০</div></div>
 <div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><div class="tx"><div class="a">শেষ sync</div><div class="b" id="infoSync">—</div></div></div>
 </div>
-<div class="set"><div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1" fill="#f2762e"/></svg></div><div class="tx"><div class="a">Office Entry</div><div class="b">Version ০.৪.০ · UI ৪</div></div></div></div>
+<div class="set"><div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="#f2762e" stroke="none"/></svg></div><div class="tx"><div class="a">Theme</div><div class="b" id="themeName">Dark</div></div></div>
+<div class="themes" id="themePick">
+<button type="button" data-theme="dark"><i style="background:#0c0c0e;border:1px solid #333"></i>Dark</button>
+<button type="button" data-theme="light"><i style="background:#faf6ef;border:1px solid #ddd"></i>হালকা</button>
+<button type="button" data-theme="green"><i style="background:#0a2e1f"></i>সবুজ</button>
+<button type="button" data-theme="blue"><i style="background:#0b1e3a"></i>নীল</button>
+</div></div>
+<div class="set"><div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1" fill="#f2762e"/></svg></div><div class="tx"><div class="a">Office Entry</div><div class="b">Version ০.৪.০ · UI ৫</div></div></div></div>
 <button class="signout" id="btnSignOut" type="button">Sign out</button>
 </section>
 
@@ -309,7 +375,7 @@ const db = initializeFirestore(app, {
 
 const $ = id => document.getElementById(id);
 const NATIVE = window.OfficeNative || null; // hybrid app bridge; null in plain browser
-window.OFFICE_UI_VERSION = 4;
+window.OFFICE_UI_VERSION = 5;
 const BN = "০১২৩৪৫৬৭৮৯";
 const bn = v => String(v).replace(/\d/g, d => BN[d]);
 const pad = n => String(n).padStart(2, "0");
@@ -327,6 +393,24 @@ let user=null, settings={targetTime:"10:00",cloudBackup:true}, entries=[], unsub
 
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
   clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2600); }
+
+
+/* theme — Dark / হালকা / সবুজ / নীল, মনে থাকে */
+const THEMES=["dark","light","green","blue"];
+const THEME_NAMES={dark:"Dark",light:"হালকা",green:"সবুজ",blue:"নীল"};
+function applyTheme(t){
+  if(!THEMES.includes(t)) t="dark";
+  document.documentElement.dataset.theme=t;
+  try{ localStorage.setItem("office-theme",t); }catch(_){}
+  const tn=$("themeName"); if(tn) tn.textContent=THEME_NAMES[t];
+  document.querySelectorAll("#themePick button").forEach(b=>b.classList.toggle("sel",b.dataset.theme===t));
+}
+applyTheme((()=>{ try{ return localStorage.getItem("office-theme")||"dark"; }catch(_){ return "dark"; } })());
+document.querySelectorAll("#themePick button").forEach(b=>b.addEventListener("click",()=>{ applyTheme(b.dataset.theme); toast("Theme: "+THEME_NAMES[b.dataset.theme]); }));
+$("themeBtn").addEventListener("click",()=>{
+  const cur=document.documentElement.dataset.theme||"dark";
+  applyTheme(THEMES[(THEMES.indexOf(cur)+1)%THEMES.length]);
+});
 
 /* clock — Bengali digits */
 function tick(){ const n=new Date(); let h=n.getHours(); const ap=h>=12?"PM":"AM"; h=h%12||12;
@@ -493,6 +577,7 @@ function setSlider(state){
     ?'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 5-7 7 7 7M11 5l-7 7 7 7"/></svg>'
     :'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5 7 7-7 7M13 5l7 7-7 7"/></svg>';
   slider.setAttribute("aria-valuenow","0");
+  const sh=$("slideHint"); if(sh) sh.textContent=state==="in"?"ডান দিকে slide করে ঢোকো":state==="out"?"বাম দিকে slide করে বের হও":"আজকের হিসাব শেষ";
 }
 let drag=null;
 function dragStart(e){
@@ -575,9 +660,9 @@ function render(animate){
   const month=entries.filter(e=>e.id.startsWith(prefix)&&e.in);
   const lateDays=month.filter(e=>lateOf(e.in)>0).length;
   const lateMin=month.reduce((s,e)=>s+lateOf(e.in),0);
-  countUp($("miniDays"),month.length," দিন");
-  countUp($("miniLateDays"),lateDays," দিন");
-  countUp($("miniLateMin"),lateMin," মি.");
+  countUp($("miniDays"),month.length);
+  countUp($("miniLateDays"),lateDays);
+  countUp($("miniLateMin"),lateMin);
   $("monthSub").textContent=`${MONTHS[now.getMonth()]} ${bn(now.getFullYear())}`;
   countUp($("mDays"),month.length);
   countUp($("mLateDays"),lateDays);
