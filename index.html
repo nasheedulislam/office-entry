@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="office-ui-version" content="2">
+<html lang="bn"><head><meta charset="utf-8"><meta name="office-ui-version" content="3">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Office Entry — অফিসে ঢোকা-বের হওয়ার হিসাব</title>
 <meta name="description" content="Slide করে অফিসে ঢোকা, slide করে বের হওয়া। হিসাব নিজের Google account-এ নিজে নিজে জমে, offline-এও চলে।">
@@ -152,6 +152,43 @@ input[type=time]{background:#232327;border:1px solid var(--line);color:var(--ora
   #printReport .foot{margin-top:18px;color:#777;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* UI 3 design fix — Nasheed screenshot verdict */
+.screen{padding:max(28px,calc(16px + env(safe-area-inset-top))) 20px 118px}
+#scr-home{display:flex;flex-direction:column}
+#scr-home.off-l,#scr-home.off-r{pointer-events:none}
+.head{gap:10px}
+.logo.sm{width:40px;height:40px;border-radius:12px}
+.head .t{font-size:16px;letter-spacing:.1px}
+.chip{padding:7px 11px;font-size:11.5px;background:#171a18;border:1px solid #223028}
+.date{margin-top:40px;font-size:13.5px;letter-spacing:.2px}
+.clock{font-size:56px;font-weight:500;line-height:1.25;letter-spacing:-1.5px;margin-top:2px}
+.clock small{font-size:16px;font-weight:700;letter-spacing:.5px;margin-left:7px;vertical-align:baseline}
+.stat{margin-top:auto;padding:18px;border:1px solid #232328;background:#16161a}
+.stat .ic{width:46px;height:46px}
+.stat .a{font-size:15.5px}.stat .b{font-size:12.5px}
+.sliderWrap{margin-top:16px}
+.slider{height:72px;background:#16161a}
+.thumb{width:60px;height:60px;top:5px}
+.slider.in .thumb{left:5px}.slider.out .thumb{right:5px}
+.slider.done .thumb{left:calc(100% - 65px)}
+.slider .label{font-size:16.5px;padding:0 76px}
+.slider.in .label{padding-left:84px;padding-right:16px}
+.slider.out .label{padding-right:84px;padding-left:16px}
+.undo{color:#c6c6ca;margin-top:10px;font-size:13px}
+.undo:disabled{opacity:.62}
+.mini{margin-top:16px;padding-top:0;gap:12px}
+.mini .c{min-height:98px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #232328;background:#16161a;padding:16px 6px}
+.mini .n{font-size:20px;font-weight:600}
+.cards .c{min-height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #232328;background:#16161a}
+.cards .n{font-size:25px;font-weight:600}
+.list,.set,.exportCard{border:1px solid #232328;background:#16161a}
+h2{margin-top:6px;font-size:21px}
+.logo{width:72px;height:72px;border-radius:18px}
+.appname{font-size:28px;font-weight:600}
+.center{gap:14px;padding-bottom:40px}
+@media(max-height:700px){.clock{font-size:58px}.date{margin-top:18px}.mini .c{min-height:84px}}
+.srow .a{font-size:14.5px}input[type=time]{padding:8px 6px;font-size:13px}
 </style></head><body>
 <div class="phone">
 <div class="stage">
@@ -230,7 +267,7 @@ input[type=time]{background:#232327;border:1px solid var(--line);color:var(--ora
 <div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div class="tx"><div class="a">মোট entry</div><div class="b">সব মিলিয়ে জমা দিন</div></div><div class="ok" id="infoCount">০</div></div>
 <div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><div class="tx"><div class="a">শেষ sync</div><div class="b" id="infoSync">—</div></div></div>
 </div>
-<div class="set"><div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1" fill="#f2762e"/></svg></div><div class="tx"><div class="a">Office Entry</div><div class="b">Version ০.৪.০ · UI ২</div></div></div></div>
+<div class="set"><div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1" fill="#f2762e"/></svg></div><div class="tx"><div class="a">Office Entry</div><div class="b">Version ০.৪.০ · UI ৩</div></div></div></div>
 <button class="signout" id="btnSignOut" type="button">Sign out</button>
 </section>
 
@@ -272,7 +309,7 @@ const db = initializeFirestore(app, {
 
 const $ = id => document.getElementById(id);
 const NATIVE = window.OfficeNative || null; // hybrid app bridge; null in plain browser
-window.OFFICE_UI_VERSION = 2;
+window.OFFICE_UI_VERSION = 3;
 const BN = "০১২৩৪৫৬৭৮৯";
 const bn = v => String(v).replace(/\d/g, d => BN[d]);
 const pad = n => String(n).padStart(2, "0");
