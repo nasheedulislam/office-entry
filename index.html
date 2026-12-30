@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="office-ui-version" content="5">
+<html lang="bn"><head><meta charset="utf-8"><meta name="office-ui-version" content="6">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Office Entry — অফিসে ঢোকা-বের হওয়ার হিসাব</title>
 <meta name="description" content="Slide করে অফিসে ঢোকা, slide করে বের হওয়া। হিসাব নিজের Google account-এ নিজে নিজে জমে, offline-এও চলে।">
@@ -246,6 +246,32 @@ html[data-theme="light"] input[type=time]{color-scheme:light}
 .themes button i{width:30px;height:30px;border-radius:50%;display:block}
 .themes button.sel{border-color:var(--orange);color:var(--orange)}
 @media(max-height:700px){.date{margin-top:28px}.clock{font-size:60px}.sliderWrap{margin-top:28px}.strip{padding:14px 0 12px}}
+
+/* UI 6 — ভুল entry ঠিক/মোছা, সবসময় চোখে পড়ে */
+.fixRow{display:flex;gap:12px;margin-top:16px}
+.fixBtn{flex:1;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15.5px;font-weight:700;border:1px solid var(--line);background:var(--card);transition:transform .16s}
+.fixBtn:active{transform:scale(.97)}
+.fixBtn.edit{color:var(--orange);border-color:rgba(242,118,46,.45)}
+.fixBtn.del{color:#ff9a9d;border-color:rgba(229,72,77,.45)}
+.rowAct{display:flex;gap:6px;flex:none}
+.rowAct button{width:40px;height:40px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:transform .16s,color .2s}
+.rowAct button:active{transform:scale(.92)}
+.rowAct .rEdit{color:var(--orange)}
+.rowAct .rDel{color:#ff9a9d}
+.sheetWrap{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end}
+.sheetBack{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sheet{position:relative;width:100%;background:var(--card);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));animation:sheetUp .38s cubic-bezier(.32,.72,.24,1) both}
+@keyframes sheetUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:19px;font-weight:700}
+.sheet .sub{color:var(--muted);font-size:13.5px;line-height:1.65;margin:6px 0 16px}
+.sheet label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 7px}
+.sheet input[type=time]{width:100%;height:54px;font-size:19px;text-align:center;border-radius:16px}
+.sheetBtns{display:flex;gap:12px;margin-top:22px}
+.sheetBtns button{flex:1;height:54px;border-radius:16px;font-size:16px;font-weight:700;transition:transform .16s}
+.sheetBtns button:active{transform:scale(.97)}
+#sheetCancel{background:var(--card2);border:1px solid var(--line);color:var(--text)}
+#sheetOk{background:var(--orange);color:#fff}
+#sheetOk.danger{background:var(--red)}
 </style></head><body>
 <div class="phone">
 <div class="stage">
@@ -277,7 +303,10 @@ html[data-theme="light"] input[type=time]{color-scheme:light}
 <div class="thumb" id="thumb"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/><path d="M3 12h11M10.5 8 14.5 12l-4 4"/></svg></div>
 </div>
 <div class="slideHint" id="slideHint">ডান দিকে slide করে ঢোকো</div>
-<button class="undo" id="btnUndo" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>শেষ entry বাতিল</button>
+<div class="fixRow hidden" id="fixRow">
+<button class="fixBtn edit" id="btnFixTime" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>সময় ঠিক করো</button>
+<button class="fixBtn del" id="btnFixDelete" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>ভুল entry মুছো</button>
+</div>
 </div>
 
 <div class="strip"><div class="stripT">এই মাসের হিসাব</div><div class="mini">
@@ -333,7 +362,7 @@ html[data-theme="light"] input[type=time]{color-scheme:light}
 <button type="button" data-theme="green"><i style="background:#0a2e1f"></i>সবুজ</button>
 <button type="button" data-theme="blue"><i style="background:#0b1e3a"></i>নীল</button>
 </div></div>
-<div class="set"><div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1" fill="#f2762e"/></svg></div><div class="tx"><div class="a">Office Entry</div><div class="b">Version ০.৪.০ · UI ৫</div></div></div></div>
+<div class="set"><div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1" fill="#f2762e"/></svg></div><div class="tx"><div class="a">Office Entry</div><div class="b">Version ০.৫.০ · UI ৬</div></div></div></div>
 <button class="signout" id="btnSignOut" type="button">Sign out</button>
 </section>
 
@@ -345,6 +374,15 @@ html[data-theme="light"] input[type=time]{color-scheme:light}
 <button class="n" data-scr="history" aria-label="মাসের হিসাব"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
 <button class="n" data-scr="settings" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></button>
 </nav>
+<div class="sheetWrap hidden" id="sheetWrap"><div class="sheetBack" id="sheetBack"></div>
+<div class="sheet" role="dialog" aria-modal="true">
+<h3 id="sheetTitle">সময় ঠিক করো</h3><p class="sub" id="sheetSub"></p>
+<div id="editFields">
+<label for="editIn">ঢোকার সময়</label><input type="time" id="editIn">
+<label for="editOut">বের হওয়ার সময় (না বের হলে খালি রাখো)</label><input type="time" id="editOut">
+</div>
+<div class="sheetBtns"><button id="sheetCancel" type="button">বাতিল</button><button id="sheetOk" type="button">সেভ করো</button></div>
+</div></div>
 <div id="toast" role="status"></div>
 </div>
 
@@ -354,7 +392,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebas
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-         doc, setDoc, collection, query, orderBy, limit, onSnapshot, serverTimestamp,
+         doc, setDoc, deleteDoc, collection, query, orderBy, limit, onSnapshot, serverTimestamp,
          enableNetwork, disableNetwork }
   from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
@@ -375,7 +413,7 @@ const db = initializeFirestore(app, {
 
 const $ = id => document.getElementById(id);
 const NATIVE = window.OfficeNative || null; // hybrid app bridge; null in plain browser
-window.OFFICE_UI_VERSION = 5;
+window.OFFICE_UI_VERSION = 6;
 const BN = "০১২৩৪৫৬৭৮৯";
 const bn = v => String(v).replace(/\d/g, d => BN[d]);
 const pad = n => String(n).padStart(2, "0");
@@ -549,13 +587,86 @@ async function punch(field){
     ?`ঢোকা জমলো — ${fmt12(time)}${next.lateMin?`, লেট ${bn(next.lateMin)} মিনিট`:", সময়মতো!"}`
     :`বের হওয়া জমলো — ${fmt12(time)}`);
 }
-$("btnUndo").addEventListener("click",()=>{
-  if(NATIVE){ NATIVE.undoLast(); return; }
-  if(!user||!lastAction) return;
-  const {date,prev}=lastAction; lastAction=null;
-  setDoc(entryRef(date),{...prev,updatedAt:serverTimestamp()},{merge:true}).catch(()=>{});
-  toast("শেষ entry বাতিল হলো");
+
+/* ভুল entry ঠিক/মোছা — UI 6. আগের undo বাটন app আবার খুললেই disabled হয়ে যেত */
+let sheetMode="edit", sheetDate=null;
+const entryOf=date=>entries.find(e=>e.id===date)||null;
+function dateLabel(date){ const [y,m,d]=date.split("-").map(Number);
+  const dt=new Date(y,m-1,d); return `${DAYS[dt.getDay()]}, ${bn(d)} ${MONTHS[m-1]} ${bn(y)}`; }
+function openSheet(mode,date){
+  const e=entryOf(date); if(!e) return;
+  sheetMode=mode; sheetDate=date;
+  $("editFields").classList.toggle("hidden",mode!=="edit");
+  $("sheetOk").classList.toggle("danger",mode==="delete");
+  if(mode==="edit"){
+    $("sheetTitle").textContent="সময় ঠিক করো";
+    $("sheetSub").textContent=dateLabel(date)+" — ঠিক সময়টা বসিয়ে সেভ করো, হিসাব আর cloud দুইটাই বদলে যাবে।";
+    $("editIn").value=e.in||""; $("editOut").value=e.out||"";
+    $("sheetOk").textContent="সেভ করো";
+  }else{
+    $("sheetTitle").textContent="ভুল entry মুছবে?";
+    $("sheetSub").textContent=`${dateLabel(date)} — ঢুকেছো ${fmt12(e.in)}${e.out?`, বের হয়েছো ${fmt12(e.out)}`:""}। এই দিনের entry পুরোপুরি মুছে যাবে, ফোন আর cloud দুই জায়গা থেকেই।`;
+    $("sheetOk").textContent="হ্যাঁ, মুছো";
+  }
+  $("sheetWrap").classList.remove("hidden");
+}
+function closeSheet(){ $("sheetWrap").classList.add("hidden"); sheetDate=null; }
+$("sheetCancel").addEventListener("click",closeSheet);
+$("sheetBack").addEventListener("click",closeSheet);
+
+function applyEdit(date,inT,outT){
+  if(NATIVE){
+    if(typeof NATIVE.editEntry!=="function"){
+      toast("সময় ঠিক করতে app-এর নতুন version লাগবে"); return false; }
+    NATIVE.editEntry(date,"in",inT);
+    if(outT) NATIVE.editEntry(date,"out",outT);
+    else if(typeof NATIVE.deleteField==="function") NATIVE.deleteField(date,"out");
+  }else{
+    if(!user) return false;
+    setDoc(entryRef(date),{in:inT,out:outT||null,lateMin:lateOf(inT),updatedAt:serverTimestamp()},{merge:true})
+      .catch(()=>toast("সময় বদলালো, sync পরে হবে"));
+  }
+  const e=entryOf(date);
+  if(e){ e.in=inT; e.out=outT||null; e.lateMin=lateOf(inT); }
+  lastAction=null; render();
+  toast(`সময় ঠিক হলো — ঢুকেছো ${fmt12(inT)}`);
+  return true;
+}
+function applyDelete(date){
+  const e=entryOf(date); if(!e) return false;
+  if(NATIVE){
+    if(typeof NATIVE.deleteEntry==="function"){ NATIVE.deleteEntry(date); }
+    else{
+      // পুরনো app: শুধু শেষ দিনের entry undo দিয়ে মোছা যায়
+      const latest=entries.filter(x=>x.in||x.out).map(x=>x.id).sort().pop();
+      if(date!==latest){ toast("এই entry মুছতে app-এর নতুন version লাগবে"); return false; }
+      const n=(e.in?1:0)+(e.out?1:0);
+      for(let i=0;i<n;i++) NATIVE.undoLast();
+    }
+  }else{
+    if(!user) return false;
+    deleteDoc(entryRef(date)).catch(()=>toast("Entry মুছলো, sync পরে হবে"));
+  }
+  entries=entries.filter(x=>x.id!==date);
+  lastAction=null; render();
+  toast("ভুল entry মুছে ফেলা হলো");
+  return true;
+}
+$("sheetOk").addEventListener("click",()=>{
+  if(!sheetDate) return;
+  if(sheetMode==="delete"){ if(applyDelete(sheetDate)) closeSheet(); return; }
+  const inT=$("editIn").value, outT=$("editOut").value;
+  if(!inT){ toast("ঢোকার সময়টা বসাও"); return; }
+  if(outT&&outT<=inT){ toast("বের হওয়ার সময় ঢোকার সময়ের পরে হতে হবে"); return; }
+  if(applyEdit(sheetDate,inT,outT)) closeSheet();
 });
+$("btnFixTime").addEventListener("click",()=>openSheet("edit",dayKey(new Date())));
+$("btnFixDelete").addEventListener("click",()=>openSheet("delete",dayKey(new Date())));
+$("historyList").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-act]"); if(!b) return;
+  openSheet(b.dataset.act,b.dataset.date);
+});
+
 
 /* sliding control — full slide to commit, spring back otherwise */
 const slider=$("slider"), thumb=$("thumb"), fill=$("fill"),
@@ -654,7 +765,7 @@ function render(animate){
     $("statB").textContent=late?`আজ লেট ${bn(late)} মিনিট`:"আজ সময়মতো, লেট হয় নাই";
     if(sliderState!=="done"&&!drag) setSlider("done");
   }
-  $("btnUndo").disabled=!lastAction; renderInfo();
+  $("fixRow").classList.toggle("hidden",!today.in); renderInfo();
 
   const prefix=`${now.getFullYear()}-${pad(now.getMonth()+1)}-`;
   const month=entries.filter(e=>e.id.startsWith(prefix)&&e.in);
@@ -679,7 +790,9 @@ function render(animate){
     row.style.animationDelay=(Math.min(i,8)*45)+"ms";
     row.innerHTML=`<div class="d"><div class="a">${bn(d)}</div><div class="b">${DAYS_S[dt.getDay()]}</div></div>`+
       `<div class="io">${fmt12(e.in)} → ${fmt12(e.out)}</div>`+
-      (e.in?(eLate?`<div class="late">${bn(eLate)} মি. লেট</div>`:`<div class="ok">সময়মতো</div>`):"");
+      (e.in?(eLate?`<div class="late">${bn(eLate)} মি. লেট</div>`:`<div class="ok">সময়মতো</div>`):"")+
+      `<div class="rowAct"><button type="button" class="rEdit" data-act="edit" data-date="${e.id}" aria-label="সময় ঠিক করো"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>`+
+      `<button type="button" class="rDel" data-act="delete" data-date="${e.id}" aria-label="Entry মুছো"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button></div>`;
     list.appendChild(row);
   });
 }
@@ -779,5 +892,5 @@ if(NATIVE){
   $("rowOfficeLoc").addEventListener("click",()=>NATIVE.setOfficeLocation());
   refreshNative();
 }
-setSlider("in"); segMove();
+segMove(); // slider state render() ঠিক করে, এখানে reset নয়
 </script></body></html>
