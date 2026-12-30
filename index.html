@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8">
+<html lang="bn"><head><meta charset="utf-8"><meta name="office-ui-version" content="2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Office Entry — অফিসে ঢোকা-বের হওয়ার হিসাব</title>
 <meta name="description" content="Slide করে অফিসে ঢোকা, slide করে বের হওয়া। হিসাব নিজের Google account-এ নিজে নিজে জমে, offline-এও চলে।">
@@ -219,12 +219,18 @@ input[type=time]{background:#232327;border:1px solid var(--line);color:var(--ora
 <div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 8.6 4.5 4.5 0 0 0 7 18Z"/><path d="m9.5 14.5 2 2 3.5-4"/></svg></div><div class="tx"><div class="a">Cloud backup</div><div class="b">নিজে নিজে জমে, Keep-এর মতো</div></div><div class="tog on" id="togCloud" role="switch" aria-checked="true" tabindex="0"><i></i></div></div>
 <div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><div class="tx"><div class="a">Sync অবস্থা</div><div class="b" id="syncDetail">সব entry cloud-এ জমেছে</div></div><div class="ok" id="syncBadge">জমেছে</div></div>
 </div>
+<div class="set hidden" id="nativeSet">
+<div class="srow"><div class="tx"><div class="a">Fingerprint confirm</div><div class="b">Slide-এর পর আঙুলের ছাপ</div></div><div class="tog on" id="togBio" role="switch" aria-checked="true" tabindex="0"><i></i></div></div>
+<div class="srow"><div class="tx"><div class="a">অফিসের location</div><div class="b">Entry-র জায়গা জমবে</div></div><div class="tog" id="togLoc" role="switch" aria-checked="false" tabindex="0"><i></i></div></div>
+<div class="srow" id="rowOfficeLoc"><div class="tx"><div class="a">এটাই আমার অফিস</div><div class="b">অফিসে থাকা অবস্থায় চাপ দাও</div></div><div class="ok">সেট করো</div></div>
+<div class="srow"><div class="tx"><div class="a">সাপ্তাহিক export reminder</div><div class="b">প্রতি সপ্তাহে মনে করিয়ে দেবে</div></div><div class="tog" id="togRem" role="switch" aria-checked="false" tabindex="0"><i></i></div></div>
+</div>
 <div class="set">
 <div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg></div><div class="tx"><div class="a">তথ্য কোথায় আছে</div><div class="b" style="white-space:normal">এই browser-এ আর তোমার নিজের Google account-এর cloud-এ (Firebase)। অন্য কেউ দেখতে পারে না।</div></div></div>
 <div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div class="tx"><div class="a">মোট entry</div><div class="b">সব মিলিয়ে জমা দিন</div></div><div class="ok" id="infoCount">০</div></div>
 <div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><div class="tx"><div class="a">শেষ sync</div><div class="b" id="infoSync">—</div></div></div>
 </div>
-<div class="set"><div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1" fill="#f2762e"/></svg></div><div class="tx"><div class="a">Office Entry</div><div class="b">Version ০.২.০</div></div></div></div>
+<div class="set"><div class="srow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2762e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1" fill="#f2762e"/></svg></div><div class="tx"><div class="a">Office Entry</div><div class="b">Version ০.৪.০ · UI ২</div></div></div></div>
 <button class="signout" id="btnSignOut" type="button">Sign out</button>
 </section>
 
@@ -265,6 +271,8 @@ const db = initializeFirestore(app, {
 });
 
 const $ = id => document.getElementById(id);
+const NATIVE = window.OfficeNative || null; // hybrid app bridge; null in plain browser
+window.OFFICE_UI_VERSION = 2;
 const BN = "০১২৩৪৫৬৭৮৯";
 const bn = v => String(v).replace(/\d/g, d => BN[d]);
 const pad = n => String(n).padStart(2, "0");
@@ -276,6 +284,7 @@ const DAYS_S = ["রবি","সোম","মঙ্গল","বুধ","বৃহ
 function fmt12(t){ if(!t) return "—"; let [h,m]=t.split(":").map(Number);
   const ap = h>=12 ? "PM" : "AM"; h = h%12 || 12; return `${bn(h)}:${bn(pad(m))} ${ap}`; }
 
+let nativePending=0;
 let user=null, settings={targetTime:"10:00",cloudBackup:true}, entries=[], unsubs=[],
     lastAction=null, pendingWrites=false, lastSync=null, exportRange="month", curScr="signin", sliderState="in";
 
@@ -321,7 +330,7 @@ function renderSync(){
   let cls="", t="", d="", b="";
   if(!settings.cloudBackup){ cls="wait"; t="backup বন্ধ"; d="Cloud backup বন্ধ আছে"; b="বন্ধ"; }
   else if(!navigator.onLine){ cls="off"; t="offline — পরে sync হবে"; d="Offline, entry ফোনেই জমছে"; b="offline"; }
-  else if(pendingWrites){ cls="wait"; t="sync হচ্ছে…"; d="Cloud-এ পাঠানো হচ্ছে…"; b="sync হচ্ছে"; }
+  else if(pendingWrites || (NATIVE && nativePending>0)){ cls="wait"; t="sync হচ্ছে…"; d="Cloud-এ পাঠানো হচ্ছে…"; b="sync হচ্ছে"; }
   else { t="cloud-এ জমেছে"; d="সব entry cloud-এ জমেছে"; b="জমেছে"; }
   chip.className="chip"+(cls?" "+cls:""); txt.textContent=t; det.textContent=d; badge.textContent=b;
   badge.className = cls==="off" ? "late" : "ok";
@@ -330,6 +339,7 @@ addEventListener("online",renderSync); addEventListener("offline",renderSync);
 
 /* auth */
 $("btnSignIn").addEventListener("click",async()=>{
+  if(NATIVE){ NATIVE.signIn(); return; } // native Google sign-in in app
   const btn=$("btnSignIn"),err=$("signInErr"); btn.disabled=true; err.classList.add("hidden");
   try{ await signInWithPopup(auth,new GoogleAuthProvider()); }
   catch(e){ err.textContent=e.code==="auth/popup-closed-by-user"
@@ -338,9 +348,10 @@ $("btnSignIn").addEventListener("click",async()=>{
     err.classList.remove("hidden"); }
   finally{ btn.disabled=false; }
 });
-$("btnSignOut").addEventListener("click",()=>signOut(auth));
+$("btnSignOut").addEventListener("click",()=>{ if(NATIVE){ NATIVE.signOut(); } else signOut(auth); });
 
 onAuthStateChanged(auth,u=>{
+  if(NATIVE) return; // native account drives UI in app
   user=u; unsubs.forEach(f=>f()); unsubs=[]; entries=[]; lastAction=null;
   if(!u){ $("nav").classList.add("hidden"); show("signin"); return; }
   $("nav").classList.remove("hidden");
@@ -375,7 +386,8 @@ async function saveSettings(){
   try{ await setDoc(settingsRef(),settings,{merge:true}); }catch{}
 }
 $("setTarget").addEventListener("change",()=>{
-  settings.targetTime=$("setTarget").value||"10:00"; render(); saveSettings();
+  settings.targetTime=$("setTarget").value||"10:00"; render();
+  if(NATIVE) NATIVE.setTargetTime(settings.targetTime); else saveSettings();
   toast(`নির্ধারিত সময় ${fmt12(settings.targetTime)}`);
 });
 async function applyCloud(){
@@ -385,7 +397,8 @@ function toggleCloud(){
   settings.cloudBackup=!settings.cloudBackup;
   $("togCloud").classList.toggle("on",settings.cloudBackup);
   $("togCloud").setAttribute("aria-checked",settings.cloudBackup);
-  applyCloud(); renderSync(); saveSettings();
+  if(NATIVE) NATIVE.setCloud(settings.cloudBackup); else { applyCloud(); saveSettings(); }
+  renderSync();
   toast(settings.cloudBackup?"Cloud backup চালু":"Cloud backup বন্ধ");
 }
 $("togCloud").addEventListener("click",toggleCloud);
@@ -397,6 +410,7 @@ function lateOf(t){ if(!t) return 0;
   return Math.max(0,(ih*60+im)-(th*60+tm)); }
 
 async function punch(field){
+  if(NATIVE){ NATIVE.entry(field); return; } // fingerprint+location+sync native
   if(!user) return;
   const now=new Date(), date=dayKey(now);
   const today=entries.find(e=>e.id===date)||{};
@@ -415,6 +429,7 @@ async function punch(field){
     :`বের হওয়া জমলো — ${fmt12(time)}`);
 }
 $("btnUndo").addEventListener("click",()=>{
+  if(NATIVE){ NATIVE.undoLast(); return; }
   if(!user||!lastAction) return;
   const {date,prev}=lastAction; lastAction=null;
   setDoc(entryRef(date),{...prev,updatedAt:serverTimestamp()},{merge:true}).catch(()=>{});
@@ -565,6 +580,7 @@ document.querySelectorAll("#rangeSeg button").forEach(b=>b.addEventListener("cli
 }));
 addEventListener("resize",segMove);
 $("btnCsv").addEventListener("click",()=>{
+  if(NATIVE){ NATIVE.exportCsv(exportRange); return; }
   const rows=rangeEntries();
   if(!rows.length){ toast("এই সময়ে কোনো entry নেই"); return; }
   const head="তারিখ,দিন,ঢোকার সময়,বের হওয়ার সময়,লেট (মিনিট)";
@@ -580,6 +596,7 @@ $("btnCsv").addEventListener("click",()=>{
   toast("CSV নামলো");
 });
 $("btnPdf").addEventListener("click",()=>{
+  if(NATIVE){ NATIVE.exportPdf(exportRange); return; }
   const rows=rangeEntries();
   if(!rows.length){ toast("এই সময়ে কোনো entry নেই"); return; }
   const lateDays=rows.filter(e=>e.in&&lateOf(e.in)>0).length;
@@ -605,6 +622,36 @@ function renderInfo(){
   $("infoSync").textContent=lastSync
     ? `${bn(lastSync.getDate())} ${MONTHS[lastSync.getMonth()]}, ${fmt12(hm(lastSync))}`
     : (navigator.onLine?"এখনো sync হয় নাই":"offline — পরে sync হবে");
+}
+/* hybrid: native state drives UI; GitHub UI updates without APK reinstall */
+function refreshNative(){
+  if(!NATIVE) return;
+  let st; try{ st=JSON.parse(NATIVE.getState()); }catch{ return; }
+  nativePending=st.pending||0;
+  settings={targetTime:st.targetTime||"10:00",cloudBackup:st.cloudBackup!==false};
+  entries=(st.entries||[]).sort((a,b)=>b.id.localeCompare(a.id));
+  lastSync=st.lastSync?new Date(st.lastSync):null;
+  $("setTarget").value=settings.targetTime;
+  $("togCloud").classList.toggle("on",settings.cloudBackup);
+  $("nativeSet").classList.remove("hidden");
+  const setTog=(id,on)=>{ $(id).classList.toggle("on",!!on); $(id).setAttribute("aria-checked",!!on); };
+  setTog("togBio",st.biometric); setTog("togLoc",st.location); setTog("togRem",st.reminder);
+  if(!st.signedIn && !st.skipped){ user=null; $("nav").classList.add("hidden"); if(curScr!=="signin") show("signin"); renderSync(); return; }
+  user={displayName:st.name||"Office Entry",email:st.email||"",uid:st.uid||"native"};
+  $("nav").classList.remove("hidden");
+  $("whoName").textContent=user.displayName; $("whoEmail").textContent=user.email;
+  $("ava").textContent=(user.displayName||"N").trim()[0].toUpperCase();
+  if(curScr==="signin") show("home");
+  renderSync(); render();
+}
+window.__officeNativeChanged=refreshNative;
+if(NATIVE){
+  const bindTog=(id,fn)=>$(id).addEventListener("click",()=>{ const on=!$(id).classList.contains("on"); $(id).classList.toggle("on",on); fn(on); });
+  bindTog("togBio",on=>NATIVE.setBiometric(on));
+  bindTog("togLoc",on=>NATIVE.setLocation(on));
+  bindTog("togRem",on=>NATIVE.setReminder(on));
+  $("rowOfficeLoc").addEventListener("click",()=>NATIVE.setOfficeLocation());
+  refreshNative();
 }
 setSlider("in"); segMove();
 </script></body></html>
